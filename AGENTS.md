@@ -81,3 +81,4 @@ cd app && pnpm build
 
 - Be concise, technical, and action-oriented.
 - After changes, briefly summarize what changed, validation performed, and any remaining issues.
+- Update README.md when the changes affect it's correctness.
