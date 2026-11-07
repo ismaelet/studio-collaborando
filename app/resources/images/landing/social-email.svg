@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="24.5" viewBox="0 0 32 24.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Contact Icon" filter="url(#filter0_d_0_411)">
+<g clip-path="url(#clip0_0_411)">
+<path id="Vector" d="M19.909 8.373L28 13.488V3.042L19.909 8.373Z" fill="white"/>
+<path id="Vector_2" d="M4 3.042V13.488L12.091 8.373L4 3.042Z" fill="white"/>
+<path id="Vector_3" d="M26.5 0H5.5C4.7515 0 4.1575 0.558 4.045 1.2765L16 9.153L27.955 1.2765C27.8425 0.558 27.2485 0 26.5 0Z" fill="white"/>
+<path id="Vector_4" d="M18.535 9.279L16.4125 10.677C16.2865 10.7595 16.144 10.8 16 10.8C15.856 10.8 15.7135 10.7595 15.5875 10.677L13.465 9.2775L4.048 15.234C4.1635 15.9465 4.7545 16.5 5.5 16.5H26.5C27.2455 16.5 27.8365 15.9465 27.952 15.234L18.535 9.279Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_411" x="0" y="0" width="32" height="24.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_411"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_411" result="shape"/>
+</filter>
+<clipPath id="clip0_0_411">
+<rect width="24" height="16.5" fill="white" transform="translate(4)"/>
+</clipPath>
+</defs>
+</svg>

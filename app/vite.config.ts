@@ -21,9 +21,8 @@ export default defineConfig({
       "@directives": path.resolve(import.meta.dirname, "resources/js/directives"),
       "@images": path.resolve(import.meta.dirname, "resources/images"),
       "@layouts": path.resolve(import.meta.dirname, "resources/js/layouts"),
-      "@svg": path.resolve(import.meta.dirname, "resources/svg"),
-      "@icons": path.resolve(import.meta.dirname, "resources/svg/icons"),
-      "@texts": path.resolve(import.meta.dirname, "resources/texts"),
+      "@svg": path.resolve(import.meta.dirname, "resources/js/components/svg"),
+      "@icons": path.resolve(import.meta.dirname, "resources/js/components/svg/icons"),
     },
   },
 });

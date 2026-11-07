@@ -24,7 +24,7 @@
 @theme {
   /* Theme: Colors */
   --color-background-400: #fff;
-  --color-background-500: #f0f3f5;
+  --color-background-500: #faf7f5;
 
   --color-surface-400: #faf7f5;
   --color-surface-500: #f0f0f2;
@@ -41,10 +41,11 @@
   --color-primary-400: #7b93a3;
   --color-primary-500: #495c69;
 
-  --color-secondary-400: #f7eeee;
-  --color-secondary-400: #f2d4d6;
+  --color-secondary-100: #f7eeee;
+  --color-secondary-200: #f2d4d6;
+  --color-secondary-300: #f7bfc3;
   --color-secondary-400: #db8a8f;
-  --color-secondary-400: #b46469;
+  --color-secondary-500: #b46469;
 
   /* Theme: Fonts */
   --font-heading: "Poppins", system-ui, sans-serif;

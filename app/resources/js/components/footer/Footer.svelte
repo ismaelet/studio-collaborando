@@ -1,118 +1,238 @@
 <script lang="ts">
-  import logo from "@images/logo/logo-full.png";
+  import logo from "@images/landing/full-logo.png";
+  import instagram from "@images/landing/footer-instagram.svg";
+  import whatsapp from "@images/landing/footer-whatsapp.svg";
 
-  type FooterLink = {
-    name: string;
-    route: string;
-    icon?: "email";
-  };
-
-  type FooterColumn = {
-    title: string;
-    links: FooterLink[];
-  };
-
-  const columns: FooterColumn[] = [
+  const columns = [
     {
-      title: "Navigation",
+      title: "Navigazione",
       links: [
-        { name: "Zeitleiste", route: "timeline" },
-        { name: "Inhalt", route: "documents" },
-        { name: "Konditionen", route: "konditionen" },
-        { name: "Suche", route: "search" },
+        { label: "Homepage", href: "#home" },
+        { label: "Servizi", href: "#servizi" },
+        { label: "Pet Therapy", href: "#servizi" },
+        { label: "Videocorsi", href: "#servizi" },
       ],
     },
     {
-      title: "Rechtliche Hinweise",
+      title: "Legali",
       links: [
-        { name: "Datenschutzerklärung", route: "datenschutzerklärung" },
-        { name: "Cookie-Einstellungen", route: "cookie-settings" },
-        { name: "Impressum", route: "impressum" },
+        { label: "Privacy policy", href: "/privacy" },
+        { label: "P. IVA 00000000000", href: null },
       ],
     },
     {
-      title: "Kontakt",
-      links: [{ name: "example@email.com", route: "mailto:example@email.com", icon: "email" }],
+      title: "Contatti",
+      links: [
+        { label: "Contattaci", href: "#contatti" },
+        { label: "info@domain.com", href: "mailto:info@domain.com" },
+        { label: "tel. 0462 000000", href: "tel:+390462000000" },
+      ],
     },
+  ];
+
+  const socials = [
+    { label: "Instagram", href: "#contatti", icon: instagram },
+    { label: "Whatsapp", href: "#contatti", icon: whatsapp },
   ];
 </script>
 
-<footer
-  class="content-grid bg-secondary-700 border-secondary-300 border-t-4 text-white/50 dark:bg-background-300 dark:border-border-400"
->
-  <div class="breakout w-full items-center py-12 lg:flex lg:py-20">
-    <div
-      class="border-secondary-500 grid grid-cols-1 content-start gap-8 border-b pb-12 lg:h-full lg:border-r lg:border-b-0 lg:py-4 lg:pr-12 dark:border-border-400"
-    >
-      <div class="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-4">
-        <a href="/">
-          <img src={logo} alt="Logo" class="w-14 shrink-0" />
+<footer class="site-footer full-width">
+  <div class="footer-content">
+    <div class="footer-body">
+      <div class="brand-column">
+        <a href="/" aria-label="Studio Collaborando - Homepage">
+          <img class="footer-logo" src={logo} alt="Studio Collaborando, laboratori e psicologia" />
         </a>
-
-        <div>
-          <p class="font-heading text-primary-200 text-2xl font-medium">Michael Ende</p>
-          <p class="text-sm uppercase">Die Unendliche Geschichte</p>
-        </div>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in
+          hendrerit urna.
+        </p>
       </div>
 
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit
-        urna.
-      </p>
-    </div>
+      <div class="footer-columns">
+        {#each columns as column (column.title)}
+          <div class="footer-column">
+            <h2>{column.title}</h2>
+            <ul>
+              {#each column.links as link (link.label)}
+                <li>
+                  {#if link.href}
+                    <a href={link.href}>{link.label}</a>
+                  {:else}
+                    <span>{link.label}</span>
+                  {/if}
+                </li>
+              {/each}
+            </ul>
+          </div>
+        {/each}
 
-    <div class="columns flex w-full grow flex-wrap justify-between gap-16 pt-12 lg:pt-0 lg:pl-12">
-      {#each columns as column (column.title)}
-        <div class="column">
-          <h3
-            class="column-name font-heading text-white border-secondary-400 w-fit border-b dark:border-border-400"
-          >
-            {column.title}
-          </h3>
-          <ul class="grid grid-cols-1 gap-3">
-            {#each column.links as link (link.route)}
-              <li class="flex w-fit items-center text-lg">
-                {#if link.icon === "email"}
-                  <a href={link.route} aria-label={`Kontakt über ${link.name}`}>
-                    <svg
-                      class="text-secondary-400 hover:text-secondary-300 mr-2 inline-block h-5 max-w-5 shrink-0 transition-colors dark:text-secondary-300 dark:hover:text-secondary-400"
-                      viewBox="0 80 512 352"
-                      aria-hidden="true"
-                    >
-                      <polygon points="339.392 258.624 512 367.744 512 144.896"></polygon>
-                      <polygon points="0 144.896 0 367.744 172.608 258.624"></polygon>
-                      <path
-                        d="M480 80H32C16.032 80 3.36 91.904.96 107.232L256 275.264l255.04-168.032C508.64 91.904 495.968 80 480 80z"
-                      ></path>
-                      <path
-                        d="m310.08 277.952-45.28 29.824c-2.688 1.76-5.728 2.624-8.8 2.624s-6.112-.864-8.8-2.624l-45.28-29.856L1.024 404.992C3.488 420.192 16.096 432 32 432h448c15.904 0 28.512-11.808 30.976-27.008L310.08 277.952z"
-                      ></path>
-                    </svg>
-                  </a>
-                {/if}
-                <a href={link.route} class="transition-colors hover:text-white">
-                  {link.name}
+        <div class="footer-column">
+          <h2>Seguici</h2>
+          <ul>
+            {#each socials as social (social.label)}
+              <li>
+                <a class="social-link" href={social.href} aria-label={social.label}>
+                  <img src={social.icon} alt="" />
+                  <span>{social.label}</span>
                 </a>
               </li>
             {/each}
           </ul>
         </div>
-      {/each}
+      </div>
     </div>
   </div>
 
-  <div class="bottom bg-secondary-800 dark:bg-background-400 fill-width px-8 py-5 text-center">
-    <p class="mb-2">Copyright © 2026 Michael Ende</p>
+  <div class="copyright">
+    <p>Copyright © 2023 Studio Collaborando</p>
   </div>
 </footer>
 
 <style>
-  .column-name {
-    padding-bottom: 10px;
-    margin-bottom: 1rem;
+  .site-footer {
+    background: var(--color-primary-100);
+    color: #505050;
+  }
+
+  .footer-content {
+    width: min(100% - 3rem, 1500px);
+    margin-inline: auto;
+    padding-block: 6.25rem 5rem;
+  }
+
+  .footer-body {
+    display: grid;
+    grid-template-columns: minmax(260px, 520px) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .brand-column {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 2rem;
+    border-right: 1px solid #ddd;
+    padding: 1rem 3rem 1rem 1.5rem;
+  }
+
+  .brand-column a {
+    display: inline-flex;
+  }
+
+  .footer-logo {
+    display: block;
+    width: 160px;
+    height: 121px;
+    object-fit: contain;
+  }
+
+  .brand-column p {
+    max-width: 430px;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.9;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .footer-column {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .footer-column h2 {
+    margin: 0;
+    border-left: 2px solid var(--color-secondary-300);
+    padding-left: 0.625rem;
+    color: #202020;
+    font-family: var(--font-serif);
     font-size: 1.125rem;
-    font-weight: 500;
-    letter-spacing: 1.8px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
     text-transform: uppercase;
+  }
+
+  .footer-column ul {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-column li,
+  .footer-column a,
+  .social-link {
+    color: #505050;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .footer-column a:hover {
+    color: var(--color-primary-500);
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-transform: lowercase;
+  }
+
+  .social-link img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .copyright {
+    display: grid;
+    min-height: 68px;
+    place-items: center;
+    padding: 1rem;
+    background: var(--color-primary-200);
+    text-align: center;
+  }
+
+  .copyright p {
+    margin: 0;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 1000px) {
+    .footer-body {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .brand-column {
+      border-right: 0;
+      border-bottom: 1px solid #ddd;
+      padding: 0 0 2rem;
+    }
+
+    .footer-columns {
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .footer-content {
+      width: min(100% - 2.5rem, 1500px);
+      padding-block: 4rem 3rem;
+    }
+
+    .footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 1.5rem;
+    }
   }
 </style>

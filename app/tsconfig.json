@@ -12,7 +12,8 @@
     "noEmit": true,
     "types": ["vite/client"],
     "paths": {
-      "@/*": ["./resources/js/*"]
+      "@/*": ["./resources/js/*"],
+      "@icons/*": ["./resources/js/components/svg/icons/*"]
     }
   },
   "include": ["resources/js/**/*.ts", "resources/js/**/*.svelte", "svelte.config.js"]
