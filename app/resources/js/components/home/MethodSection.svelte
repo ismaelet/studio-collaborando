@@ -3,6 +3,7 @@
   import heart from "@images/landing/feature-heart.svg";
   import users from "@images/landing/feature-users.svg";
   import play from "@images/landing/feature-play.svg";
+  import Counter from "./Counter.svelte";
 
   const features = [
     {
@@ -26,8 +27,14 @@
     "Lorem ipsum dolor sit amet consectetur adipiscing elit Ut. Dolor sit amet consectetur adipiscing elit Ut Lorem ipsum.";
 </script>
 
-<section class="method full-width" id="metodo" aria-labelledby="method-title">
-  <div class="section-content">
+<section
+  class="method full-width relative overflow-hidden"
+  id="metodo"
+  aria-labelledby="method-title"
+>
+  <Counter className="text-[#F0F0F0] -bottom-8 -right-2 fill-width" number={1} />
+
+  <div class="section-content relative">
     <SectionHeading eyebrow="Il metodo" title={"Qual è il\nmio metodo"} id="method-title" />
     <p class="method-copy">
       Un ambiente e un <strong>rapporto sereno e stimolante</strong> che eviti la medicalizzazione
@@ -53,7 +60,7 @@
 
 <style>
   .method {
-    padding: clamp(5rem, 8vw, 7.5rem) 2rem;
+    padding-block: clamp(5rem, 8vw, 7.5rem);
     background: white;
   }
 

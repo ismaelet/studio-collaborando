@@ -17,7 +17,7 @@
 
 <li {style}>
   <a
-    class="font-heading hover:text-primary text-xl tracking-wider transition-colors sm:text-2xl"
+    class="font-heading hover:text-secondary-400 tracking-wider transition-colors sm:text-xl text-lg"
     href={link.route}
     onclick={onClick}
   >

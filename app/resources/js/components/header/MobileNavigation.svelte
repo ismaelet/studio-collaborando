@@ -12,7 +12,7 @@
   data-navigation-open={header.navigationIsOpen}
 >
   <ul class="flex flex-col justify-between gap-8 text-center sm:gap-16">
-    {#each links as link (link.locationTag)}
+    {#each links as link (link.route)}
       <MobileLink {link} onClick={() => header.toggleNavigation(false)}>
         {link.label}
       </MobileLink>

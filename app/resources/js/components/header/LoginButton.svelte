@@ -1,6 +1,8 @@
+<script lang="ts"></script>
+
 <a
-  class="login-button font-heading text-secondary-600 transition-colors hover:text-primary xl:text-lg dark:text-neutral-950"
   href="/register"
+  class="font-heading text-heading-400 transition-colors hover:text-secondary-400 rounded-full border px-8 py-4 text-trim border-text-400"
 >
-  Anmelden
+  Login
 </a>

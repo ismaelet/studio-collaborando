@@ -72,7 +72,7 @@
 
   .rule {
     width: 80px;
-    height: 1px;
+    height: 2px;
     background: var(--color-secondary-300);
   }
 </style>

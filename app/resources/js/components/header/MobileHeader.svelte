@@ -1,6 +1,4 @@
 <script lang="ts">
-  import SearchButton from "./SearchButton.svelte";
-  import WatchlistButton from "./WatchlistButton.svelte";
   import HamburgerIcon from "./HamburgerIcon.svelte";
   import HeaderLogo from "./Logo.svelte";
   import MobileNavigation from "./MobileNavigation.svelte";
@@ -10,18 +8,15 @@
 </script>
 
 <section
-  class={`mobile-header grid grid-cols-[minmax(0,1fr)_0fr_auto] items-center gap-2 px-4 py-2 md:px-8 md:py-4 ${className}`}
+  class={`mobile-header grid grid-cols-[minmax(0,1fr)_0fr_auto] items-center gap-2 px-content-padding py-2 ${className}`}
 >
   <div class="flex items-center gap-4">
-    <HeaderLogo className="hidden md:flex" />
-    <SearchButton className="md:hidden" />
+    <HeaderLogo />
   </div>
 
   <div class="flex items-center justify-center gap-4"></div>
 
   <div class="flex items-center justify-end gap-4">
-    <SearchButton className="hidden md:grid" />
-    <WatchlistButton />
     <HamburgerIcon className="relative z-10" />
   </div>
 

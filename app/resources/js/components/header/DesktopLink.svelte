@@ -10,7 +10,7 @@
 <li class="desktop-navigation__link">
   <a
     href={link.route}
-    class={`text-heading-400 hover:text-primary-300 px-1 py-5 text-xl transition-colors ${isActive ? "font-semibold" : ""}`}
+    class="text-heading-400 hover:text-secondary-400 px-1 py-5 font-heading transition-colors"
     data-active={isActive}
   >
     {link.label}

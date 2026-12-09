@@ -1,5 +1,5 @@
 <script lang="ts">
-  import background from "@images/landing/formation-background.jpg";
+  import background from "@images/landing/formation-background.webp";
   import SectionHeading from "./SectionHeading.svelte";
 </script>
 

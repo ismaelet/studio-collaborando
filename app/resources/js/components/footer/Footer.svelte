@@ -7,10 +7,10 @@
     {
       title: "Navigazione",
       links: [
-        { label: "Homepage", href: "#home" },
+        { label: "Home", href: "#home" },
+        { label: "Metodo", href: "#metodo" },
         { label: "Servizi", href: "#servizi" },
-        { label: "Pet Therapy", href: "#servizi" },
-        { label: "Videocorsi", href: "#servizi" },
+        { label: "Formazione", href: "#formazione" },
       ],
     },
     {
@@ -25,7 +25,7 @@
       links: [
         { label: "Contattaci", href: "#contatti" },
         { label: "info@domain.com", href: "mailto:info@domain.com" },
-        { label: "tel. 0462 000000", href: "tel:+390462000000" },
+        { label: "tel. 0000 000000", href: "tel:+39046000000" },
       ],
     },
   ];
@@ -34,58 +34,61 @@
     { label: "Instagram", href: "#contatti", icon: instagram },
     { label: "Whatsapp", href: "#contatti", icon: whatsapp },
   ];
+
+  const currentYear = new Date().getFullYear();
 </script>
 
 <footer class="site-footer full-width">
-  <div class="footer-content">
-    <div class="footer-body">
-      <div class="brand-column">
-        <a href="/" aria-label="Studio Collaborando - Homepage">
-          <img class="footer-logo" src={logo} alt="Studio Collaborando, laboratori e psicologia" />
-        </a>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in
-          hendrerit urna.
-        </p>
-      </div>
+  <div class="breakout w-full items-center lg:py-20 py-12 lg:flex">
+    <!-- Info -->
+    <div
+      class=" grid lg:h-full grid-cols-1 content-start gap-8 lg:border-r lg:py-4 lg:pr-12 border-border-400 border-b lg:border-b-0 pb-12"
+    >
+      <a href="/" aria-label="Studio Collaborando - Homepage">
+        <img class="footer-logo" src={logo} alt="Studio Collaborando, laboratori e psicologia" />
+      </a>
+      <p>
+        Psicologa cognitiva e psicogeriatra con specializzazioni in difficoltà scolastiche,
+        comportamentali, stimolazione cognitiva e pet therapy.
+      </p>
+    </div>
 
-      <div class="footer-columns">
-        {#each columns as column (column.title)}
-          <div class="footer-column">
-            <h2>{column.title}</h2>
-            <ul>
-              {#each column.links as link (link.label)}
-                <li>
-                  {#if link.href}
-                    <a href={link.href}>{link.label}</a>
-                  {:else}
-                    <span>{link.label}</span>
-                  {/if}
-                </li>
-              {/each}
-            </ul>
-          </div>
-        {/each}
-
+    <div class="columns flex w-full grow flex-wrap justify-between gap-16 lg:pl-12 lg:pt-0 pt-12">
+      {#each columns as column (column.title)}
         <div class="footer-column">
-          <h2>Seguici</h2>
+          <h2>{column.title}</h2>
           <ul>
-            {#each socials as social (social.label)}
-              <li>
-                <a class="social-link" href={social.href} aria-label={social.label}>
-                  <img src={social.icon} alt="" />
-                  <span>{social.label}</span>
-                </a>
+            {#each column.links as link (link.label)}
+              <li class="font-heading">
+                {#if link.href}
+                  <a href={link.href}>{link.label}</a>
+                {:else}
+                  <span>{link.label}</span>
+                {/if}
               </li>
             {/each}
           </ul>
         </div>
+      {/each}
+
+      <div class="footer-column">
+        <h2>Seguici</h2>
+        <ul>
+          {#each socials as social (social.label)}
+            <li class="font-heading">
+              <a class="social-link" href={social.href} aria-label={social.label}>
+                <img src={social.icon} alt="" />
+                <span>{social.label}</span>
+              </a>
+            </li>
+          {/each}
+        </ul>
       </div>
     </div>
   </div>
 
-  <div class="copyright">
-    <p>Copyright © 2023 Studio Collaborando</p>
+  <div class="copyright full-width">
+    <p>Copyright © {currentYear} Studio Collaborando</p>
   </div>
 </footer>
 
@@ -93,18 +96,6 @@
   .site-footer {
     background: var(--color-primary-100);
     color: #505050;
-  }
-
-  .footer-content {
-    width: min(100% - 3rem, 1500px);
-    margin-inline: auto;
-    padding-block: 6.25rem 5rem;
-  }
-
-  .footer-body {
-    display: grid;
-    grid-template-columns: minmax(260px, 520px) minmax(0, 1fr);
-    gap: 3rem;
   }
 
   .brand-column {
@@ -132,13 +123,6 @@
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.9;
-  }
-
-  .footer-columns {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2rem;
-    padding: 1rem 1.5rem;
   }
 
   .footer-column {
@@ -205,34 +189,5 @@
   .copyright p {
     margin: 0;
     font-size: 0.75rem;
-  }
-
-  @media (max-width: 1000px) {
-    .footer-body {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .brand-column {
-      border-right: 0;
-      border-bottom: 1px solid #ddd;
-      padding: 0 0 2rem;
-    }
-
-    .footer-columns {
-      padding: 0;
-    }
-  }
-
-  @media (max-width: 650px) {
-    .footer-content {
-      width: min(100% - 2.5rem, 1500px);
-      padding-block: 4rem 3rem;
-    }
-
-    .footer-columns {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2.5rem 1.5rem;
-    }
   }
 </style>

@@ -1,7 +1,7 @@
 export type NavigationLink = {
   label: string;
   route: string;
-  locationTag: string;
+  locationTag?: string;
 };
 
 export type HeaderContextValue = {

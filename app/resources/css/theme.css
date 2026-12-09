@@ -82,6 +82,7 @@
 
 /* Basic setup */
 :root {
+  --slanted-height: clamp(3.75rem, 8vw, 7.5rem);
   interpolate-size: allow-keywords;
 }
 

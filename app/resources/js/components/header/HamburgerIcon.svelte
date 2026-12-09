@@ -14,9 +14,9 @@
   aria-expanded={header.navigationIsOpen}
   onclick={() => header.toggleNavigation()}
 >
-  <span class="bg-neutral-text"></span>
-  <span class="bg-neutral-text"></span>
-  <span class="bg-neutral-text"></span>
+  <span class="bg-text-400"></span>
+  <span class="bg-text-400"></span>
+  <span class="bg-text-400"></span>
 </button>
 
 <style>

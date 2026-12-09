@@ -1,13 +1,10 @@
 <script lang="ts">
-  import brandMark from "@images/landing/brand-mark.svg";
-
+  import logo from "@images/landing/brand-mark.svg";
   let { className = "" }: { className?: string } = $props();
 </script>
 
-<img class={`brand-mark ${className}`} src={brandMark} alt="" />
-
-<style>
-  .brand-mark {
-    display: block;
-  }
-</style>
+<div class={`grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-4 ${className}`}>
+  <a href="/">
+    <img src={logo} alt="Logo" class="w-auto h-14 shrink-0" />
+  </a>
+</div>
