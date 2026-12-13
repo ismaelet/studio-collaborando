@@ -94,21 +94,12 @@
 
 <style>
   .site-footer {
+    position: relative;
+    padding-top: var(--slanted-height);
+    margin-top: calc(-1 * var(--slanted-height));
     background: var(--color-primary-100);
+    clip-path: polygon(0 var(--slanted-height), 100% 0, 100% 100%, 0 100%);
     color: #505050;
-  }
-
-  .brand-column {
-    display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: 2rem;
-    border-right: 1px solid #ddd;
-    padding: 1rem 3rem 1rem 1.5rem;
-  }
-
-  .brand-column a {
-    display: inline-flex;
   }
 
   .footer-logo {
@@ -116,13 +107,6 @@
     width: 160px;
     height: 121px;
     object-fit: contain;
-  }
-
-  .brand-column p {
-    max-width: 430px;
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.9;
   }
 
   .footer-column {

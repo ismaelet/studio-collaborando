@@ -2,6 +2,7 @@
   import whatsapp from "@images/landing/social-whatsapp-outline.svg";
   import email from "@images/landing/contact-email.svg";
   import SectionHeading from "./SectionHeading.svelte";
+  import Button from "../Button.svelte";
 
   function sendEmail(event: SubmitEvent) {
     event.preventDefault();
@@ -38,16 +39,20 @@
           ultrices mauris. Maecenas vitae mattis tellus.
         </p>
 
-        <div class="contact-links">
+        <div class="contact-links justify-items-start">
           <a class="contact-link" href="tel:+390000000000">
-            <span class="contact-icon"><img src={whatsapp} alt="" /></span>
+            <span class="contact-icon transition-colors bg-primary-400 hover:bg-primary-300"
+              ><img src={whatsapp} alt="" /></span
+            >
             <span>
               <strong>Whatsapp</strong>
               <span>+39 000 0000000</span>
             </span>
           </a>
           <a class="contact-link" href="mailto:email@domain.com">
-            <span class="contact-icon"><img src={email} alt="" /></span>
+            <span class="contact-icon transition-colors bg-primary-400 hover:bg-primary-300"
+              ><img src={email} alt="" /></span
+            >
             <span>
               <strong>E-mail</strong>
               <span>email@domain.com</span>
@@ -69,7 +74,7 @@
           <span class="visually-hidden">Testo</span>
           <textarea name="message" placeholder="Testo" required></textarea>
         </label>
-        <button type="submit">Invia</button>
+        <Button type="submit" class="justify-self-end">Invia</Button>
       </form>
     </div>
   </div>
@@ -79,24 +84,8 @@
   .contacts {
     overflow: hidden;
     padding-top: 7.5rem;
+    padding-bottom: var(--slanted-height);
     background: var(--color-secondary-100);
-  }
-
-  .top-divider,
-  .bottom-divider {
-    position: relative;
-    left: 50%;
-    display: block;
-    width: 1920px;
-    max-width: none;
-    height: 120px;
-    transform: translateX(-50%);
-  }
-
-  .top-divider {
-    position: absolute;
-    top: 0;
-    transform: translateX(-50%) scaleY(-1);
   }
 
   .contacts-content {
@@ -153,7 +142,6 @@
     flex-shrink: 0;
     place-items: center;
     border-radius: 50%;
-    background: var(--color-primary-400);
   }
 
   .contact-icon img {
@@ -204,7 +192,7 @@
 
   .contact-form textarea {
     min-height: 130px;
-    resize: vertical;
+    resize: none;
   }
 
   .contact-form input::placeholder,

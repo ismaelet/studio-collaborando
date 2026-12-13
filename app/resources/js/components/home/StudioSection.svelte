@@ -46,9 +46,9 @@
     position: relative;
     overflow: hidden;
     padding-bottom: calc(clamp(5rem, 12vw, 10rem) + var(--slanted-height));
+    margin-bottom: calc(-1 * var(--slanted-height));
     background: var(--color-surface-400);
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--slanted-height)));
-    margin-bottom: calc(-1 * var(--slanted-height));
   }
 
   .studio-copy {
