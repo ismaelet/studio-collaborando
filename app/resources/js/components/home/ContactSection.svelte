@@ -63,16 +63,16 @@
 
       <form class="contact-form" onsubmit={sendEmail}>
         <label>
-          <span class="visually-hidden">Nome completo</span>
-          <input name="name" autocomplete="name" placeholder="Nome completo" required />
+          <span class="form-label">Nome completo</span>
+          <input name="name" autocomplete="name" placeholder=" " required />
         </label>
         <label>
-          <span class="visually-hidden">E-mail</span>
-          <input type="email" name="email" autocomplete="email" placeholder="E-mail" required />
+          <span class="form-label">E-mail</span>
+          <input type="email" name="email" autocomplete="email" placeholder=" " required />
         </label>
         <label class="message-field">
-          <span class="visually-hidden">Testo</span>
-          <textarea name="message" placeholder="Testo" required></textarea>
+          <span class="form-label">Testo</span>
+          <textarea name="message" placeholder=" " required></textarea>
         </label>
         <Button type="submit" class="justify-self-end">Invia</Button>
       </form>
@@ -175,15 +175,41 @@
   }
 
   .contact-form label {
+    position: relative;
     display: block;
-    border-bottom: 1px solid #ccc;
-    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--color-border-400);
+    padding-block: 1.5rem 0.75rem;
+    transition: border-color 0.2s;
+  }
+
+  .form-label {
+    position: absolute;
+    top: 1.5rem;
+    left: 0;
+    color: var(--color-text-400);
+    pointer-events: none;
+    transform-origin: left;
+    transition:
+      transform 0.2s,
+      color 0.2s;
+  }
+
+  .contact-form label:focus-within .form-label,
+  .contact-form label:has(input:not(:placeholder-shown)) .form-label,
+  .contact-form label:has(textarea:not(:placeholder-shown)) .form-label {
+    color: var(--color-primary-400);
+    transform: translateY(-1.25rem) scale(0.9);
+  }
+
+  .contact-form label:focus-within {
+    border-color: var(--color-primary-400);
   }
 
   .contact-form input,
   .contact-form textarea {
     width: 100%;
     border: 0;
+    padding: 0;
     outline: none;
     background: transparent;
     color: var(--color-heading-400);
@@ -193,12 +219,6 @@
   .contact-form textarea {
     min-height: 130px;
     resize: none;
-  }
-
-  .contact-form input::placeholder,
-  .contact-form textarea::placeholder {
-    color: var(--color-text-400);
-    opacity: 1;
   }
 
   .contact-form button {
@@ -219,14 +239,11 @@
     background: var(--color-secondary-400);
   }
 
-  .visually-hidden {
-    position: absolute;
-    overflow: hidden;
-    width: 1px;
-    height: 1px;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    clip-path: inset(50%);
+  @media (prefers-reduced-motion: reduce) {
+    .contact-form label,
+    .form-label {
+      transition: none;
+    }
   }
 
   @media (max-width: 760px) {
