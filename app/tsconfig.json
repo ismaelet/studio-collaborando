@@ -13,6 +13,7 @@
     "types": ["vite/client"],
     "paths": {
       "@/*": ["./resources/js/*"],
+      "@svg/*": ["./resources/js/components/svg/*"],
       "@icons/*": ["./resources/js/components/svg/icons/*"]
     }
   },

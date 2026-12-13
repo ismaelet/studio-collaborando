@@ -4,9 +4,10 @@
   import elderly from "@images/landing/service-elderly.jpg";
   import adults from "@images/landing/service-adults.jpg";
   import petTherapy from "@images/landing/service-pet-therapy.jpg";
-  import childrenIcon from "@images/landing/service-icon-children.png";
-  import elderlyIcon from "@images/landing/service-icon-elderly.png";
-  import petTherapyIcon from "@images/landing/service-icon-pet-therapy.png";
+  import Logo from "@svg/Logo.svelte";
+  import LogoPet from "@svg/LogoPet.svelte";
+  import Button from "../Button.svelte";
+  import Counter from "./Counter.svelte";
 
   type ServiceItem =
     | { type: "image"; src: string; alt: string }
@@ -15,7 +16,7 @@
         title: string;
         color: string;
         textColor: string;
-        icon?: string;
+        icon?: typeof Logo | typeof LogoPet;
       };
 
   const items: ServiceItem[] = [
@@ -25,7 +26,7 @@
       title: "Bambini",
       color: "children",
       textColor: "dark",
-      icon: childrenIcon,
+      icon: Logo,
     },
     { type: "image", src: elderly, alt: "Un momento di attività con una persona anziana" },
     {
@@ -33,13 +34,14 @@
       title: "Anziani",
       color: "elderly",
       textColor: "dark",
-      icon: elderlyIcon,
+      icon: Logo,
     },
     {
       type: "card",
       title: "Adulti",
       color: "adults",
       textColor: "light",
+      icon: Logo,
     },
     { type: "image", src: adults, alt: "Colloquio psicologico tra adulti" },
     {
@@ -47,7 +49,7 @@
       title: "Pet Therapy",
       color: "pet-therapy",
       textColor: "dark",
-      icon: petTherapyIcon,
+      icon: LogoPet,
     },
     { type: "image", src: petTherapy, alt: "Attività assistita con un cane" },
   ];
@@ -56,16 +58,17 @@
     "Lorem ipsum dolor sit amet consectetur adipiscing elit Ut. Sit amet consectetur adipiscing elit Ut. Consectetur adipiscing elit Ut. Sit amet consectetur adipiscing dolor sit amet consectetur";
 </script>
 
-<section class="services full-width" id="servizi" aria-labelledby="services-title">
-  <div class="services-intro">
+<section class="services fill-width" id="servizi" aria-labelledby="services-title">
+  <div class="services-intro relative">
+    <Counter className="text-secondary-200 counter right-2 -bottom-2 fill-width" number={3} />
     <SectionHeading eyebrow="" title="I nostri servizi" id="services-title" />
     <p>
       Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit.
     </p>
-    <a class="contact-button" href="#contatti">Contattami</a>
+    <Button href="#contatti" color="primary">Contattami</Button>
   </div>
 
-  <div class="services-grid">
+  <div class="services-grid relative">
     {#each items as item, index (`${item.type}-${index}`)}
       {#if item.type === "image"}
         <div class="service-image">
@@ -75,8 +78,9 @@
         <article class={`service-card ${item.color} ${item.textColor}`}>
           <div class="service-card-inner">
             {#if item.icon}
-              <img class="service-icon" src={item.icon} alt="" loading="lazy" />
+              <svelte:component this={item.icon} class="size-24 object-center" />
             {/if}
+
             <h3>{item.title}</h3>
             <p>{serviceDescription}</p>
             <a href="#contatti">Leggi di più</a>
@@ -90,7 +94,7 @@
 <style>
   .services {
     overflow: hidden;
-    padding-top: clamp(5rem, 8vw, 7.5rem);
+    padding-top: calc(clamp(5rem, 8vw, 7.5rem) + var(--slanted-height));
     background: var(--color-surface-400);
   }
 
@@ -155,18 +159,23 @@
   }
 
   .service-card.children {
+    --logo-color-2: #fff;
     background: #ddece9;
   }
 
   .service-card.elderly {
+    --logo-color-2: #fff;
     background: #f2d5d7;
   }
 
   .service-card.adults {
+    --logo-color-1: #fff;
     background: var(--color-primary-400);
   }
 
   .service-card.pet-therapy {
+    --logo-color-1: #a69582;
+    --logo-color-2: #fff;
     background: #f7e4aa;
   }
 
@@ -178,12 +187,6 @@
     border: 1px solid white;
     padding: clamp(1.25rem, 2.2vw, 2rem);
     text-align: center;
-  }
-
-  .service-icon {
-    width: 96px;
-    height: 96px;
-    object-fit: contain;
   }
 
   .service-card h3 {

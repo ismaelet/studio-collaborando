@@ -8,7 +8,7 @@
 <section class="formation full-width" id="formazione" aria-labelledby="formation-title">
   <img class="formation-background fill-width" src={background} alt="" />
   <div class="formation-overlay fill-width" aria-hidden="true"></div>
-  <Counter className="text-[#F0F0F0] counter left-2 fill-width" number={2} />
+  <Counter className="text-background-500 counter left-2 fill-width" number={2} />
 
   <div class="formation-content">
     <SectionHeading

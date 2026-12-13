@@ -1,6 +1,4 @@
 <script lang="ts">
-  import topDivider from "@images/landing/section-divider-pink.svg";
-  import bottomDivider from "@images/landing/contact-divider.svg";
   import whatsapp from "@images/landing/social-whatsapp-outline.svg";
   import email from "@images/landing/contact-email.svg";
   import SectionHeading from "./SectionHeading.svelte";
@@ -23,7 +21,6 @@
 </script>
 
 <section class="contacts full-width" id="contatti" aria-labelledby="contacts-title">
-  <img class="top-divider" src={topDivider} alt="" aria-hidden="true" />
   <div class="contacts-content">
     <SectionHeading
       eyebrow="Iniziamo da qui"
@@ -76,12 +73,10 @@
       </form>
     </div>
   </div>
-  <img class="bottom-divider" src={bottomDivider} alt="" aria-hidden="true" />
 </section>
 
 <style>
   .contacts {
-    position: relative;
     overflow: hidden;
     padding-top: 7.5rem;
     background: var(--color-secondary-100);

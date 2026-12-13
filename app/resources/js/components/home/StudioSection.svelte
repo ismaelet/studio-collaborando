@@ -1,16 +1,18 @@
 <script lang="ts">
   import background from "@images/landing/formation-background.webp";
   import SectionHeading from "./SectionHeading.svelte";
+  import Counter from "./Counter.svelte";
 </script>
 
 <section class="studio full-width" aria-labelledby="studio-title">
+  <Counter className="text-secondary-100 counter left-2 fill-width" number={4} />
   <div class="studio-copy">
     <SectionHeading
       eyebrow="Il setting"
       title={"Perchè il nostro\nstudio Collaborando"}
       id="studio-title"
     />
-    <div class="studio-description">
+    <div class="studio-description text-center">
       <p>
         Ho deciso di creare uno studio accogliente, entusiasmante e armonioso. Lo "Studio
         Collaborando" è infatti un setting che fa parte degli interventi, un luogo che stimola il
@@ -23,7 +25,7 @@
     </div>
   </div>
 
-  <div class="studio-images">
+  <div class="studio-images fill-width">
     <img
       class="studio-image"
       src={background}
@@ -41,9 +43,12 @@
 
 <style>
   .studio {
+    position: relative;
     overflow: hidden;
-    padding-bottom: clamp(5rem, 8vw, 7.5rem);
+    padding-bottom: calc(clamp(5rem, 12vw, 10rem) + var(--slanted-height));
     background: var(--color-surface-400);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--slanted-height)));
+    margin-bottom: calc(-1 * var(--slanted-height));
   }
 
   .studio-copy {
@@ -81,6 +86,10 @@
 
   .studio-image.second {
     margin-top: 4rem;
+  }
+
+  .studio :global(.counter) {
+    bottom: calc(-2rem + var(--slanted-height));
   }
 
   @media (max-width: 650px) {
